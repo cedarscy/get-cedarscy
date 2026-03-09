@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CedarsBooks — Install</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #e5e5e5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .container { max-width: 680px; width: 100%; }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: #22c55e; }
+    .tagline {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-bottom: 3rem;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      color: #9ca3af;
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .os-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tab {
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid #333;
+      background: transparent;
+      color: #9ca3af;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #000;
+      font-weight: 600;
+    }
+    .code-block {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .code-block code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.9rem;
+      color: #22c55e;
+      word-break: break-all;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: #1f1f1f;
+      border: 1px solid #333;
+      color: #9ca3af;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover { background: #333; color: #fff; }
+    .copy-btn.copied { color: #22c55e; border-color: #22c55e; }
+    .requirements {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .req-card {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .req-card .icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .req-card .name { font-size: 0.8rem; font-weight: 600; color: #fff; }
+    .req-card .desc { font-size: 0.72rem; color: #6b7280; margin-top: 0.2rem; }
+    .features {
+      border-top: 1px solid #1f1f1f;
+      padding-top: 2rem;
+    }
+    .features h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; margin-bottom: 1rem; }
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .feature {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature::before { content: "✓"; color: #22c55e; font-weight: 700; }
+    .gh-link {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+    .gh-link a { color: #6b7280; text-decoration: none; }
+    .gh-link a:hover { color: #fff; }
+    .cmd-windows, .cmd-linux { display: none; }
+    .cmd-windows.active, .cmd-linux.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">Cedars<span>Books</span></div>
+    <div class="tagline">Cyprus Accounting Software</div>
+
+    <h1>One-click install</h1>
+    <p class="subtitle">Self-hosted accounting built for Cyprus LTDs. VAT, payroll, fixed assets, SDC — everything in one place. Runs on your machine via Docker.</p>
+
+    <div class="os-tabs">
+      <button class="tab active" onclick="switchOS('windows')">⊞ Windows</button>
+      <button class="tab" onclick="switchOS('linux')">🐧 Linux / macOS</button>
+    </div>
+
+    <div class="code-block">
+      <div class="cmd-windows active">
+        <code id="cmd-win">irm https://get.cedarscy.com/install.ps1 | iex</code>
+      </div>
+      <div class="cmd-linux">
+        <code id="cmd-lin">curl -fsSL https://get.cedarscy.com/install.sh | bash</code>
+      </div>
+      <button class="copy-btn" id="copyBtn" onclick="copyCmd()">Copy</button>
+    </div>
+
+    <div class="requirements">
+      <div class="req-card">
+        <div class="icon">🐳</div>
+        <div class="name">Docker Desktop</div>
+        <div class="desc">Required — free download</div>
+      </div>
+      <div class="req-card">
+        <div class="icon">⏱</div>
+        <div class="name">~2 minutes</div>
+        <div class="desc">From command to running</div>
+      </div>
+      <div class="req-card">
+        <div class="icon">💾</div>
+        <div class="name">~500 MB</div>
+        <div class="desc">Disk space required</div>
+      </div>
+    </div>
+
+    <div class="features">
+      <h3>What's included</h3>
+      <div class="feature-list">
+        <div class="feature">VAT returns (Cyprus TD1)</div>
+        <div class="feature">Payroll & social insurance</div>
+        <div class="feature">Fixed asset register</div>
+        <div class="feature">SDC & provisional tax</div>
+        <div class="feature">AI invoice scanning (OCR)</div>
+        <div class="feature">Bank transaction sync</div>
+        <div class="feature">Director's loan tracking</div>
+        <div class="feature">Agent API (X-API-Key)</div>
+        <div class="feature">Multi-tenant ready</div>
+        <div class="feature">IFRS-aligned accounts</div>
+      </div>
+    </div>
+
+    <div class="gh-link">
+      <a href="https://github.com/cedarscy/cedarsbooks">View on GitHub →</a>
+    </div>
+  </div>
+
+  <script>
+    function switchOS(os) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.cmd-windows, .cmd-linux').forEach(el => el.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelector('.cmd-' + (os === 'windows' ? 'windows' : 'linux')).classList.add('active');
+    }
+
+    function copyCmd() {
+      const winVisible = document.querySelector('.cmd-windows').classList.contains('active');
+      const text = winVisible
+        ? document.getElementById('cmd-win').textContent
+        : document.getElementById('cmd-lin').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
