@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Seven Executive Academy — Founding Vision &amp; Strategic Proposal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --ink:#0B1017;
+    --panel:#121A26;
+    --panel-2:#0F1620;
+    --line:rgba(198,161,91,.28);
+    --line-soft:rgba(198,161,91,.14);
+    --bronze:#C6A15B;
+    --bronze-soft:#A98B52;
+    --ivory:#EDE8DC;
+    --steel:#98A1B0;
+    --steel-dim:#6E7889;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    color-scheme:dark;
+  }
+  /* Deliberate single-theme deck: identical tokens in both viewer themes */
+  :root[data-theme="light"],:root[data-theme="dark"]{
+    --ink:#0B1017;--panel:#121A26;--panel-2:#0F1620;
+    --bronze:#C6A15B;--ivory:#EDE8DC;--steel:#98A1B0;--steel-dim:#6E7889;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  #deck{position:fixed;inset:0;background:
+    radial-gradient(120% 90% at 85% -10%, rgba(198,161,91,.07), transparent 55%),
+    radial-gradient(100% 80% at 0% 110%, rgba(38,56,84,.35), transparent 60%),
+    var(--ink);}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;
+    transform:translateY(14px);
+    transition:opacity .55s ease,transform .55s ease,visibility 0s linear .55s;
+    padding:5.5rem 1rem 5rem;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease}
+  @media (prefers-reduced-motion:reduce){
+    .slide{transition:opacity .01s;transform:none}
+  }
+  .inner{
+    width:min(1060px,94vw);
+    max-height:100%;
+    overflow-y:auto;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+    padding:.5rem .75rem;
+  }
+  /* ---------- typography ---------- */
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--bronze);margin-bottom:1.1rem;font-weight:600;
+    display:flex;align-items:center;gap:.9rem;
+  }
+  .eyebrow::after{content:"";flex:0 0 3.2rem;height:1px;background:var(--line)}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.7rem,4vw,2.9rem);
+    line-height:1.16;letter-spacing:.01em;text-wrap:balance;
+    margin-bottom:1.4rem;
+  }
+  h1 em{font-style:italic;color:var(--bronze)}
+  .lede{font-size:clamp(.98rem,1.5vw,1.13rem);color:var(--steel);max-width:62ch;margin-bottom:1.6rem}
+  .lede strong,p strong{color:var(--ivory);font-weight:600}
+  /* ---------- cover ---------- */
+  .cover{text-align:left;position:relative}
+  .cover .seven{
+    position:absolute;right:-2rem;top:50%;transform:translateY(-54%);
+    font-family:var(--serif);font-size:clamp(16rem,38vw,30rem);line-height:1;
+    color:transparent;-webkit-text-stroke:1px rgba(198,161,91,.22);
+    user-select:none;pointer-events:none;
+  }
+  .cover .kicker{font-size:.75rem;letter-spacing:.34em;text-transform:uppercase;color:var(--steel);margin-bottom:2.2rem}
+  .cover h1{font-size:clamp(2.6rem,6.5vw,4.6rem);margin-bottom:.4rem}
+  .cover .working{font-family:var(--serif);font-style:italic;color:var(--steel-dim);font-size:1rem;margin-bottom:2.4rem}
+  .cover .subtitle{
+    font-family:var(--serif);font-size:clamp(1.05rem,2vw,1.35rem);color:var(--ivory);
+    max-width:34ch;line-height:1.5;text-wrap:balance;margin-bottom:2.6rem;
+  }
+  .cover .meta{display:flex;flex-wrap:wrap;gap:2.4rem;border-top:1px solid var(--line-soft);padding-top:1.4rem}
+  .cover .meta div span{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel-dim);margin-bottom:.3rem}
+  .cover .meta div b{font-weight:500;color:var(--ivory);font-size:.95rem}
+  .cover .hint{margin-top:2.6rem;font-size:.78rem;color:var(--steel-dim)}
+  .cover .hint kbd{border:1px solid var(--line-soft);border-radius:4px;padding:.1rem .45rem;font-family:var(--sans);font-size:.72rem;color:var(--steel)}
+  /* ---------- agenda ---------- */
+  .toc{columns:2;column-gap:3rem;counter-reset:toc}
+  .toc a{
+    display:flex;gap:.9rem;align-items:baseline;
+    padding:.46rem 0;border-bottom:1px solid rgba(152,161,176,.1);
+    color:var(--ivory);text-decoration:none;font-size:.92rem;
+    counter-increment:toc;break-inside:avoid;cursor:pointer;
+  }
+  .toc a::before{
+    content:counter(toc,decimal-leading-zero);
+    font-family:var(--serif);color:var(--bronze);font-size:.85rem;min-width:1.7rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .toc a:hover{color:var(--bronze)}
+  @media(max-width:720px){.toc{columns:1}}
+  /* ---------- stats ---------- */
+  .stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin:1.8rem 0}
+  .stat{flex:1 1 180px;background:var(--panel-2);padding:1.3rem 1.4rem}
+  .stat b{
+    display:block;font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.7rem);
+    color:var(--bronze);line-height:1.1;font-weight:400;font-variant-numeric:tabular-nums;
+  }
+  .stat span{font-size:.82rem;color:var(--steel);display:block;margin-top:.35rem;line-height:1.4}
+  /* ---------- cards & grids ---------- */
+  .grid{display:grid;gap:.9rem}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{
+    background:var(--panel);border:1px solid rgba(152,161,176,.12);
+    padding:1.15rem 1.25rem;
+  }
+  .card h3{
+    font-family:var(--serif);font-weight:400;font-size:1.04rem;color:var(--ivory);
+    margin-bottom:.45rem;line-height:1.3;
+  }
+  .card h3 i{font-style:normal;color:var(--bronze);font-size:.85rem;margin-right:.5rem;font-variant-numeric:tabular-nums}
+  .card p{font-size:.84rem;color:var(--steel);line-height:1.5}
+  .card.accent{border-color:var(--line);background:linear-gradient(160deg,rgba(198,161,91,.08),transparent 45%),var(--panel)}
+  /* ---------- pairs (need → answer / risk → mitigation) ---------- */
+  .pairs{display:grid;gap:1px;background:rgba(152,161,176,.12);border:1px solid rgba(152,161,176,.12)}
+  .pair{display:grid;grid-template-columns:220px 1fr;background:var(--panel-2)}
+  .pair>div{padding:.72rem 1rem}
+  .pair .k{color:var(--bronze);font-family:var(--serif);font-size:.92rem;border-right:1px solid rgba(152,161,176,.1);display:flex;align-items:center}
+  .pair .v{font-size:.85rem;color:var(--steel)}
+  @media(max-width:680px){.pair{grid-template-columns:1fr}.pair .k{border-right:0;padding-bottom:0}}
+  /* ---------- lists ---------- */
+  ul.clean{list-style:none;display:grid;gap:.55rem}
+  ul.clean li{
+    position:relative;padding-left:1.35rem;font-size:.92rem;color:var(--steel);line-height:1.5;
+  }
+  ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:1px;background:var(--bronze)}
+  ul.clean li strong{color:var(--ivory);font-weight:600}
+  ul.clean.cols2{grid-template-columns:1fr 1fr;column-gap:2.4rem}
+  @media(max-width:720px){ul.clean.cols2{grid-template-columns:1fr}}
+  /* ---------- quote slides ---------- */
+  .statement{text-align:center;max-width:56rem;margin:0 auto}
+  .statement .eyebrow{justify-content:center}
+  .statement .eyebrow::after{display:none}
+  .statement blockquote{
+    font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.5rem);
+    line-height:1.4;font-weight:400;text-wrap:balance;color:var(--ivory);
+  }
+  .statement blockquote em{color:var(--bronze);font-style:italic}
+  .statement .after{margin-top:2rem;font-size:.95rem;color:var(--steel);max-width:58ch;margin-left:auto;margin-right:auto}
+  .statement .rule{width:3.4rem;height:1px;background:var(--bronze);margin:2rem auto 0}
+  /* ---------- journey stepper ---------- */
+  .journey{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin:1.6rem 0}
+  .step{background:var(--panel-2);padding:1rem .9rem}
+  .step i{font-style:normal;font-family:var(--serif);color:var(--bronze);font-size:.8rem;display:block;margin-bottom:.5rem}
+  .step h3{font-family:var(--serif);font-weight:400;font-size:.98rem;margin-bottom:.4rem}
+  .step p{font-size:.75rem;color:var(--steel);line-height:1.45}
+  @media(max-width:900px){.journey{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.journey{grid-template-columns:1fr 1fr}}
+  /* ---------- timeline ---------- */
+  .timeline{display:grid;gap:0;counter-reset:tstep}
+  .tl{
+    display:grid;grid-template-columns:2.6rem 1fr auto;gap:1rem;align-items:baseline;
+    padding:.62rem 0;border-bottom:1px solid rgba(152,161,176,.1);counter-increment:tstep;
+  }
+  .tl::before{
+    content:counter(tstep,decimal-leading-zero);
+    font-family:var(--serif);color:var(--bronze);font-variant-numeric:tabular-nums;font-size:.95rem;
+  }
+  .tl h3{font-size:.95rem;font-weight:600;color:var(--ivory)}
+  .tl h3 span{display:block;font-weight:400;font-size:.8rem;color:var(--steel);margin-top:.15rem}
+  .tl .when{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-soft);white-space:nowrap}
+  @media(max-width:640px){.tl{grid-template-columns:2.2rem 1fr}.tl .when{grid-column:2}}
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 1.8rem}
+  .chip{
+    border:1px solid var(--line);color:var(--ivory);
+    padding:.42rem 1rem;font-size:.85rem;letter-spacing:.04em;
+    font-family:var(--serif);
+  }
+  /* ---------- two-column section body ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+  .colhead{
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);
+    padding-bottom:.6rem;border-bottom:1px solid var(--line-soft);margin-bottom:.9rem;font-weight:600;
+  }
+  /* ---------- callout ---------- */
+  .callout{
+    border-left:2px solid var(--bronze);background:linear-gradient(90deg,rgba(198,161,91,.07),transparent 70%);
+    padding:.95rem 1.2rem;margin-top:1.5rem;
+  }
+  .callout p{font-family:var(--serif);font-size:1rem;color:var(--ivory);line-height:1.55}
+  .callout p em{color:var(--bronze)}
+  .note{font-size:.78rem;color:var(--steel-dim);margin-top:1.1rem;font-style:italic}
+  /* ---------- chrome ---------- */
+  #bar{position:fixed;top:0;left:0;height:2px;background:var(--bronze);width:0;transition:width .4s ease;z-index:10}
+  #chrome{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.9rem 1.6rem;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel-dim);
+    pointer-events:none;
+  }
+  #chrome .brand b{color:var(--bronze);font-weight:600}
+  #counter{font-variant-numeric:tabular-nums;letter-spacing:.18em}
+  #nav{position:fixed;right:1.3rem;bottom:3.1rem;display:flex;gap:.5rem;z-index:11}
+  #nav button{
+    width:2.7rem;height:2.7rem;background:var(--panel);border:1px solid var(--line);
+    color:var(--bronze);font-size:1.05rem;cursor:pointer;transition:background .2s;
+  }
+  #nav button:hover{background:rgba(198,161,91,.12)}
+  #nav button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+  .toc a:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+  @media print{
+    body{overflow:visible}
+    .slide{position:static;opacity:1;visibility:visible;transform:none;min-height:100vh;page-break-after:always;padding:3rem 2rem}
+    #chrome,#nav,#bar{display:none}
+    .inner{max-height:none;overflow:visible}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="deck">
+
+<!-- ═══════════ COVER ═══════════ -->
+<section class="slide active" data-sec="0">
+  <div class="inner cover">
+    <div class="seven" aria-hidden="true">7</div>
+    <div class="kicker">Seven Group · Founding Vision &amp; Strategic Proposal · v1.3</div>
+    <h1>Seven Executive<br>Academy</h1>
+    <div class="working">(working title)</div>
+    <p class="subtitle">Στρατηγική πρόταση για την ίδρυση του οργανισμού Μάθησης, Ανάπτυξης &amp; Εκπαίδευσης Real Estate του Ομίλου Seven.</p>
+    <div class="meta">
+      <div><span>Προετοιμάστηκε για</span><b>Συζήτηση με τον Νάκη Θεοχαρίδη</b></div>
+      <div><span>Χαρακτηρισμός</span><b>Εμπιστευτικό — για στρατηγική συζήτηση</b></div>
+    </div>
+    <div class="hint">Πλοήγηση με <kbd>←</kbd> <kbd>→</kbd> ή με τα βέλη κάτω δεξιά</div>
+  </div>
+</section>
+
+<!-- ═══════════ AGENDA ═══════════ -->
+<section class="slide" data-sec="toc">
+  <div class="inner">
+    <div class="eyebrow">Περιεχόμενα</div>
+    <h1>Η ροή της συζήτησης</h1>
+    <nav class="toc">
+      <a data-goto="1">Executive Overview</a>
+      <a data-goto="2">Στρατηγικό Υπόβαθρο &amp; Ιδρυτική Φιλοσοφία</a>
+      <a data-goto="3">Το Όραμα</a>
+      <a data-goto="4">Η Αποστολή</a>
+      <a data-goto="5">Γιατί Δημιουργείται η Academy</a>
+      <a data-goto="6">Η Θέση της Academy στον Όμιλο Seven</a>
+      <a data-goto="7">Η Διεθνής Προοπτική</a>
+      <a data-goto="8">Ανταγωνιστικό Τοπίο &amp; Διαφοροποίηση</a>
+      <a data-goto="9">Οι Στρατηγικοί Πυλώνες</a>
+      <a data-goto="10">Το Εκπαιδευτικό &amp; Αναπτυξιακό Μοντέλο</a>
+      <a data-goto="11">Το Επιχειρηματικό Μοντέλο</a>
+      <a data-goto="12">Η Στρατηγική Αξιοποίησης της ΑνΑΔ</a>
+      <a data-goto="13">Γιατί ο Νάκης Θεοχαρίδης</a>
+      <a data-goto="14">Ο Ρόλος του Operating Partner</a>
+      <a data-goto="15">Αρχές Συνεργασίας &amp; Διακυβέρνησης</a>
+      <a data-goto="16">Τα Άμεσα Επόμενα Βήματα</a>
+      <a data-goto="17">Στόχοι Πρώτης Διετίας</a>
+      <a data-goto="18">Κρίσιμοι Παράγοντες Επιτυχίας</a>
+      <a data-goto="19">Κίνδυνοι &amp; Τρόποι Αντιμετώπισης</a>
+      <a data-goto="20">Συμπέρασμα &amp; Πρόσκληση Συνεργασίας</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════ 1. EXECUTIVE OVERVIEW ═══════════ -->
+<section class="slide" data-sec="1">
+  <div class="inner">
+    <div class="eyebrow">01 · Executive Overview</div>
+    <h1>Η ανάπτυξη ανθρώπων δεν είναι πλέον υποστηρικτική λειτουργία — είναι <em>στρατηγική προϋπόθεση</em></h1>
+    <div class="stats">
+      <div class="stat"><b>20+</b><span>χρόνια πραγματικής, συνεχούς εμπειρίας του Ομίλου στο real estate</span></div>
+      <div class="stat"><b>110+</b><span>συνεργάτες &amp; μέλη προσωπικού σήμερα στην Keller Williams Κύπρου</span></div>
+      <div class="stat"><b>200+</b><span>άτομα ο ξεκάθαρος στόχος μέσα στα επόμενα δύο χρόνια</span></div>
+    </div>
+    <ul class="clean">
+      <li>Η γνώση του Ομίλου δεν είναι θεωρητική — έχει χτιστεί μέσα από <strong>καθημερινή επιχειρηματική πράξη</strong>, ανάπτυξη ομάδων και συνεχή προσαρμογή στην κυπριακή αγορά.</li>
+      <li>Η <strong>Seven Property Group</strong> αναπτύσσεται στη διαχείριση κτιρίων και ακινήτων, με αυξανόμενες ανάγκες εκπαίδευσης σε λειτουργικά, διοικητικά, τεχνικά, νομικά, οικονομικά και πελατοκεντρικά θέματα.</li>
+      <li>Έχει ήδη ξεκινήσει <strong>προεργασία για πιθανή διεθνή επέκταση</strong> — Ελλάδα, Βουλγαρία, ΗΑΕ, Σαουδική Αραβία, Μπαχρέιν — που θα απαιτήσει αξιόπιστο μηχανισμό ένταξης, εκπαίδευσης και μεταφοράς κουλτούρας.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="1">
+  <div class="inner">
+    <div class="eyebrow">01 · Executive Overview — Η Πρόταση</div>
+    <h1>Ίδρυση της Seven Executive Academy ως <em>ξεχωριστής, ανεξάρτητης εταιρείας</em></h1>
+    <div class="grid g3">
+      <div class="card"><h3>Οργανισμός μάθησης του Ομίλου</h3><p>Επαγγελματική κατάρτιση, προσωπική εξέλιξη, ανάπτυξη ηγεσίας και εξειδικευμένη εκπαίδευση real estate για όλο το οικοσύστημα Seven.</p></div>
+      <div class="card"><h3>Πιστοποιημένο ΚΕΚ</h3><p>Ανάπτυξη επιλέξιμων προγραμμάτων, συνεργασία με την ΑνΑΔ και σταδιακή επέκταση προς εξωτερικές επιχειρήσεις και επαγγελματίες.</p></div>
+      <div class="card"><h3>Στρατηγικό περιουσιακό στοιχείο</h3><p>Μεταφορά κουλτούρας και τεχνογνωσίας, ενίσχυση παραγωγικότητας και αναβάθμιση του επαγγέλματος του συμβούλου ακινήτων.</p></div>
+    </div>
+    <div class="callout">
+      <p>Η πρόταση δεν αφορά ένα ακόμη εκπαιδευτικό κέντρο. Αφορά έναν <em>οργανισμό γνώσης και ανάπτυξης</em> που θα αναπτύσσει ανθρώπους, επαγγελματίες και ηγέτες.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 2. ΥΠΟΒΑΘΡΟ & ΦΙΛΟΣΟΦΙΑ ═══════════ -->
+<section class="slide" data-sec="2">
+  <div class="inner">
+    <div class="eyebrow">02 · Στρατηγικό Υπόβαθρο &amp; Ιδρυτική Φιλοσοφία</div>
+    <h1>Η ταχεία ανάπτυξη δημιουργεί δύο παράλληλες προκλήσεις</h1>
+    <div class="grid g2" style="margin-bottom:1.4rem">
+      <div class="card accent"><h3><i>I</i>Ταχεία &amp; αποτελεσματική ένταξη</h3><p>Νέοι άνθρωποι πρέπει να εντάσσονται γρήγορα, με οργανωμένο και επαναλαμβανόμενο τρόπο.</p></div>
+      <div class="card accent"><h3><i>II</i>Ενιαία ποιότητα &amp; κουλτούρα</h3><p>Κοινά πρότυπα και συνέπεια λειτουργίας, ανεξάρτητα από εταιρεία, τμήμα ή χώρα.</p></div>
+    </div>
+    <ul class="clean">
+      <li>Σεμινάρια, coaching και τα διεθνή προγράμματα της Keller Williams έχουν μεγάλη αξία — όμως καθώς ο οργανισμός μεγαλώνει, <strong>δεν αρκούν από μόνα τους</strong>. Χρειάζεται ενιαίο σύστημα με εκπαιδευτικές διαδρομές, σαφή πρότυπα και μετρήσιμα αποτελέσματα.</li>
+      <li>Η Academy θα μετατρέψει τη γνώση, την κουλτούρα και τις βέλτιστες πρακτικές του Ομίλου σε <strong>οργανωμένο, επαναλαμβανόμενο μοντέλο ανάπτυξης ανθρώπων</strong>.</li>
+      <li>Η κατάρτιση συνδέεται με την προσωπική ανάπτυξη: χαρακτήρας, πειθαρχία, επικοινωνία, αυτογνωσία, ανθεκτικότητα και <strong>ηγετική νοοτροπία</strong>.</li>
+    </ul>
+    <div class="callout"><p>Η επιτυχία δεν θα μετράται με τον αριθμό των σεμιναρίων, αλλά με την <em>αλλαγή συμπεριφοράς</em>, την εφαρμογή στην εργασία και τη βελτίωση των επιχειρηματικών αποτελεσμάτων.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 3. ΟΡΑΜΑ ═══════════ -->
+<section class="slide" data-sec="3">
+  <div class="inner statement">
+    <div class="eyebrow">03 · Το Όραμα</div>
+    <blockquote>Να δημιουργήσουμε έναν από τους πλέον αναγνωρισμένους οργανισμούς επαγγελματικής μάθησης στην Κύπρο — με διακριτή εξειδίκευση στο real estate και <em>δυνατότητα διεθνούς επέκτασης</em>.</blockquote>
+    <div class="rule"></div>
+    <p class="after">Θα αναπτύσσει ανθρώπους, επαγγελματίες και ηγέτες, θα ενισχύει επιχειρήσεις και θα μεταφέρει την κουλτούρα, τα πρότυπα και την τεχνογνωσία του Seven Group σε κάθε νέα αγορά — με πρακτική αξία και μετρήσιμο αντίκτυπο. Μακροπρόθεσμα: <strong style="color:var(--ivory)">το σημείο αναφοράς στην Κύπρο</strong> για όποιον θέλει να εισέλθει ή να εξελιχθεί στο real estate.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 4. ΑΠΟΣΤΟΛΗ ═══════════ -->
+<section class="slide" data-sec="4">
+  <div class="inner statement">
+    <div class="eyebrow">04 · Η Αποστολή</div>
+    <blockquote>Να αναπτύσσουμε <em>ανθρώπους, επαγγελματίες και ηγέτες</em>, δημιουργώντας κουλτούρα συνεχούς μάθησης, προσωπικής εξέλιξης και επιχειρηματικής αριστείας.</blockquote>
+    <div class="rule"></div>
+    <p class="after">Πέρα από τεχνικές γνώσεις: αυτοπεποίθηση, υπευθυνότητα, νοοτροπία ανάπτυξης, ηγετική ικανότητα, αυτογνωσία. Σε πλήρη ευθυγράμμιση με την κουλτούρα της Keller Williams και τις αξίες του Ομίλου Seven:</p>
+    <div class="chips" style="justify-content:center">
+      <span class="chip">Μάθηση</span><span class="chip">Υπευθυνότητα</span><span class="chip">Ανάπτυξη</span><span class="chip">Προσφορά</span><span class="chip">Συνεργασία</span><span class="chip">Διαρκής βελτίωση</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 5. ΓΙΑΤΙ ΔΗΜΙΟΥΡΓΕΙΤΑΙ ═══════════ -->
+<section class="slide" data-sec="5">
+  <div class="inner">
+    <div class="eyebrow">05 · Γιατί Δημιουργείται η Academy</div>
+    <h1>Οκτώ στρατηγικές ανάγκες — μία απάντηση</h1>
+    <div class="grid g4">
+      <div class="card"><h3>Κλιμάκωση ανάπτυξης</h3><p>Η μετάβαση από 110+ σε 200+ ανθρώπους απαιτεί τυποποιημένο onboarding, εκπαίδευση και ανάπτυξη.</p></div>
+      <div class="card"><h3>Ενιαία κουλτούρα</h3><p>Κοινός μηχανισμός ευθυγράμμισης απέναντι στον κίνδυνο διαφοροποίησης προτύπων μεταξύ εταιρειών και αγορών.</p></div>
+      <div class="card"><h3>Παραγωγικότητα</h3><p>Μικρότερος χρόνος προσαρμογής, καλύτερη απόδοση, υψηλότερη ποιότητα εξυπηρέτησης.</p></div>
+      <div class="card"><h3>Ανάπτυξη ηγεσίας</h3><p>Νέα στελέχη, managers και team leaders — η εξέλιξή τους δεν αφήνεται στην τύχη.</p></div>
+      <div class="card"><h3>Χρηματοδοτικά εργαλεία</h3><p>Πιστοποίηση που ξεκλειδώνει προγράμματα και χορηγίες της ΑνΑΔ, όπου πληρούνται οι προϋποθέσεις.</p></div>
+      <div class="card"><h3>Νέα επιχειρηματική αξία</h3><p>Σταδιακή εξέλιξη σε ανεξάρτητη, βιώσιμη εταιρεία με εξωτερικούς πελάτες και πολλαπλά έσοδα.</p></div>
+      <div class="card"><h3>Επαγγελματοποίηση κλάδου</h3><p>Κάλυψη του κενού συνεχούς, πρακτικής κατάρτισης για agents, βοηθούς μεσίτες και στελέχη.</p></div>
+      <div class="card"><h3>Προσέλκυση συνεργατών</h3><p>Η εκπαίδευση ως φυσικό σημείο επαφής με την κουλτούρα και τις ευκαιρίες της Keller Williams.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 6. ΘΕΣΗ ΣΤΟΝ ΟΜΙΛΟ ═══════════ -->
+<section class="slide" data-sec="6">
+  <div class="inner">
+    <div class="eyebrow">06 · Η Θέση της Academy στον Όμιλο Seven</div>
+    <h1>Κοινός εκπαιδευτικός βραχίονας του οικοσυστήματος — <em>και</em> ανεξάρτητος πάροχος προς την αγορά</h1>
+    <p class="lede">Ξεχωριστή εταιρεία με δική της διοικητική, λειτουργική και οικονομική υπόσταση — όχι εσωτερικό τμήμα. Το πλεονέκτημά της: 20+ χρόνια πρακτικής εμπειρίας, ζωντανές επιχειρήσεις και πρόσβαση σε παγκόσμια εκπαιδευτική τεχνογνωσία.</p>
+    <div class="grid g3">
+      <div class="card"><h3><i>6.1</i>Keller Williams</h3><p>Ο πρώτος και μεγαλύτερος εκπαιδευτικός πελάτης: ένταξη νέων agents, παραγωγικότητα, R2 &amp; Mega Agents, ηγεσία, τεχνολογία, CRM, AI. Αξιοποίηση του <strong style="color:var(--ivory)">Keller Williams University</strong> και της φιλοσοφίας του Gary Keller — Ignite και Breakthrough 120 σε σταθερές διαδρομές, προσαρμοσμένες στην κυπριακή πραγματικότητα.</p></div>
+      <div class="card"><h3><i>6.2</i>Seven Property Group</h3><p>Δεύτερος βασικός πυλώνας: διαχείριση πολυκατοικιών &amp; κτιρίων, εξυπηρέτηση ιδιοκτητών και ενοίκων, οικονομική διαχείριση, συμμόρφωση, διαχείριση παραπόνων, τεχνολογία και ανάπτυξη προϊσταμένων — λιγότερα λειτουργικά λάθη, ισχυρότερη πελατοκεντρική κουλτούρα.</p></div>
+      <div class="card"><h3><i>6.3</i>Μελλοντικές εταιρείες</h3><p>Σχεδιασμένη εξαρχής ώστε κάθε νέα επιχειρηματική πρωτοβουλία του Ομίλου να αποκτά άμεσα οργανωμένη εκπαίδευση, onboarding, ανάπτυξη στελεχών και μεταφορά κοινής κουλτούρας.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="6">
+  <div class="inner">
+    <div class="eyebrow">06.4 · Εξειδικευμένη Εκπαίδευση &amp; Ανάπτυξη του Κλάδου Real Estate</div>
+    <h1>Το κενό που κανείς δεν καλύπτει σήμερα στην Κύπρο</h1>
+    <div class="split">
+      <div>
+        <ul class="clean">
+          <li>Υπάρχουν επιμέρους σεμινάρια — <strong>όχι όμως ολοκληρωμένη, συνεχής διαδρομή</strong> από τα πρώτα βήματα ενός νέου agent μέχρι Mega Agent, manager ή ηγέτη του κλάδου.</li>
+          <li>Ο Όμιλος έχει τη δυνατότητα <strong>και την ευθύνη</strong> να συμβάλει στην αναβάθμιση του επαγγέλματος: προγράμματα για νέους agents, έμπειρους επαγγελματίες, βοηθούς μεσίτες και managers.</li>
+          <li>Η εξειδίκευση λειτουργεί και ως <strong>μηχανισμός προσέλκυσης</strong>: όσοι γνωρίζουν την Academy έρχονται σε επαφή με την κουλτούρα και τα συστήματα της Keller Williams.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="colhead">Το θεσμικό πλαίσιο σήμερα</div>
+        <ul class="clean">
+          <li>Περί Κτηματομεσιτών Νόμος του 2010 — <strong>Ν. 71(Ι)/2010</strong>· Μητρώο Κτηματομεσιτών &amp; Μητρώο Βοηθών.</li>
+          <li>Άδεια κτηματομεσίτη: τριετές συναφές δίπλωμα, 12μηνη άσκηση ως βοηθός, γραπτές εξετάσεις νομοθεσίας.</li>
+          <li><strong>Δεν προβλέπεται υποχρεωτική συνεχής κατάρτιση</strong> — ακριβώς το κενό που η Academy καλύπτει προληπτικά, ώστε να είναι ο φυσικός συνεργάτης πολιτείας και κλάδου όταν θεσμοθετηθεί.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 7. ΔΙΕΘΝΗΣ ΠΡΟΟΠΤΙΚΗ ═══════════ -->
+<section class="slide" data-sec="7">
+  <div class="inner">
+    <div class="eyebrow">07 · Η Διεθνής Προοπτική</div>
+    <h1>Η επέκταση δεν είναι ζήτημα κεφαλαίου — είναι ζήτημα <em>ανθρώπων, συστημάτων και κουλτούρας</em></h1>
+    <div class="chips">
+      <span class="chip">Ελλάδα</span><span class="chip">Βουλγαρία</span><span class="chip">Ντουμπάι / ΗΑΕ</span><span class="chip">Σαουδική Αραβία</span><span class="chip">Μπαχρέιν</span><span class="chip">Ευρύτερη περιοχή</span>
+    </div>
+    <p class="lede">Έχουν ήδη γίνει διερευνητικές συζητήσεις και προεργασία. Νέα στελέχη πρέπει να κατανοούν όχι μόνο <strong>τι</strong> κάνει ο Όμιλος, αλλά <strong>πώς λειτουργεί</strong>, ποια πρότυπα ακολουθεί και ποιες αξίες υπηρετεί.</p>
+    <div class="grid g4">
+      <div class="card"><h3>Induction</h3><p>Δομημένη ένταξη νέων στελεχών και συνεργατών σε κάθε νέα αγορά.</p></div>
+      <div class="card"><h3>Operational Standards</h3><p>Συνεπής εφαρμογή του μοντέλου λειτουργίας του Seven Group.</p></div>
+      <div class="card"><h3>Leadership Alignment</h3><p>Ευθυγράμμιση των τοπικών ηγετικών ομάδων με τη στρατηγική.</p></div>
+      <div class="card"><h3>Culture Transfer</h3><p>Μεταφορά αξιών και κουλτούρας με συνέπεια και ταχύτητα.</p></div>
+    </div>
+    <div class="callout"><p>Η Academy θα αποτελέσει τον <em>επίσημο μηχανισμό μεταφοράς</em> αυτής της τεχνογνωσίας.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 8. ΑΝΤΑΓΩΝΙΣΤΙΚΟ ΤΟΠΙΟ ═══════════ -->
+<section class="slide" data-sec="8">
+  <div class="inner">
+    <div class="eyebrow">08 · Το Ανταγωνιστικό Τοπίο &amp; η Θέση Διαφοροποίησης</div>
+    <h1>Αξιόλογες αλλά <em>αποσπασματικές</em> πρωτοβουλίες</h1>
+    <div class="grid g4" style="margin-bottom:1.5rem">
+      <div class="card"><h3><i>Α</i>Ακαδημαϊκά προγράμματα</h3><p>Πανεπιστήμια &amp; κολέγια: τυπική εκπαίδευση, χωρίς πρακτική, συνεχή επαγγελματική διαδρομή.</p></div>
+      <div class="card"><h3><i>Β</i>Πιστοποιημένα ΚΕΚ</h3><p>Περιοδικά σεμινάρια, κυρίως νομικού περιεχομένου, συχνά με επιχορήγηση ΑνΑΔ.</p></div>
+      <div class="card"><h3><i>Γ</i>Εσωτερικές «ακαδημίες»</h3><p>Μηχανισμοί προσέλκυσης και βασικής ένταξης για τις ίδιες τις κτηματομεσιτικές εταιρείες.</p></div>
+      <div class="card"><h3><i>Δ</i>Διεθνείς online πάροχοι</h3><p>Γενικά, σύντομα προγράμματα χωρίς εξειδίκευση στο κυπριακό νομικό περιβάλλον.</p></div>
+    </div>
+    <div class="callout">
+      <p>Καμία υφιστάμενη πρωτοβουλία δεν συνδυάζει ταυτόχρονα: <em>(α)</em> πιστοποιημένη δομή, <em>(β)</em> αποκλειστική εξειδίκευση στο real estate, <em>(γ)</em> συνεχή διαδρομή από την είσοδο μέχρι την ηγεσία, <em>(δ)</em> τεχνογνωσία ζωντανής επιχείρησης 20+ ετών, <em>(ε)</em> πρόσβαση στο Keller Williams University.</p>
+    </div>
+    <p class="note">Αυτός ο συνδυασμός είναι η θέση διαφοροποίησης — χωρίς ευθύ ανταγωνισμό με καμία υφιστάμενη πρωτοβουλία στο δικό της πεδίο.</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="8">
+  <div class="inner">
+    <div class="eyebrow">08 · Το Μέγεθος της Απευθυνόμενης Αγοράς</div>
+    <h1>Κρίσιμη μάζα από την πρώτη ημέρα — και ουσιαστική εξωτερική δεξαμενή</h1>
+    <div class="stats">
+      <div class="stat"><b>600+</b><span>αδειούχοι &amp; εγγεγραμμένοι κτηματομεσίτες στην Κύπρο (Συμβούλιο Εγγραφής)</span></div>
+      <div class="stat"><b>452</b><span>αιτήσεις ανανέωσης επαγγελματικών αδειών φυσικών προσώπων για το 2025</span></div>
+      <div class="stat"><b>110+ → 200+</b><span>εσωτερική βάση Keller Williams Κύπρου &amp; προσωπικό Seven Property Group</span></div>
+    </div>
+    <ul class="clean">
+      <li>Στους αδειούχους προστίθενται οι <strong>εγγεγραμμένοι βοηθοί κτηματομεσίτες</strong> — η φυσική δεξαμενή των αυριανών αδειούχων — και το αυξανόμενο ενδιαφέρον νέων για είσοδο στο επάγγελμα, με τακτικές πλέον γραπτές εξετάσεις.</li>
+      <li>Συντηρητική εκτίμηση εργασίας για το εξωτερικό κοινό: <strong>αρκετές εκατοντάδες έως λίγες χιλιάδες επαγγελματίες</strong> — σύμβουλοι μεγάλων δικτύων, στελέχη διαχείρισης ακινήτων, νεοεισερχόμενοι.</li>
+      <li>Η εσωτερική βάση του Ομίλου εξασφαλίζει <strong>κρίσιμη μάζα συμμετοχών από την πρώτη ημέρα λειτουργίας</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 9. ΠΥΛΩΝΕΣ ═══════════ -->
+<section class="slide" data-sec="9">
+  <div class="inner">
+    <div class="eyebrow">09 · Οι Στρατηγικοί Πυλώνες</div>
+    <h1>Οκτώ πυλώνες, ένα οικοσύστημα ανάπτυξης</h1>
+    <div class="grid g4">
+      <div class="card"><h3><i>1</i>Keller Williams Academy</h3><p>Onboarding, Ignite, Breakthrough 120, productivity, lead generation, negotiation, CRM, AI, R2 — από την πρώτη ημέρα μέχρι τον Mega Agent.</p></div>
+      <div class="card"><h3><i>2</i>Real Estate Professional Institute</h3><p>Εξειδικευμένα προγράμματα για agents, βοηθούς μεσίτες, managers και όσους εισέρχονται στο επάγγελμα.</p></div>
+      <div class="card"><h3><i>3</i>Seven Property Group Academy</h3><p>Property management operations, customer service, νομοθεσία, οικονομική διαχείριση, διαδικασίες, ανάπτυξη στελεχών.</p></div>
+      <div class="card"><h3><i>4</i>Leadership &amp; Management Academy</h3><p>Team leaders, managers, MCA, supervisors και μελλοντικοί ηγέτες του Ομίλου.</p></div>
+      <div class="card"><h3><i>5</i>Technology, AI &amp; Digital Capability</h3><p>CRM, digital productivity, τεχνητή νοημοσύνη, automation, reporting, data literacy.</p></div>
+      <div class="card"><h3><i>6</i>Corporate Learning Solutions</h3><p>Εξατομικευμένα προγράμματα για άλλες επιχειρήσεις και οργανισμούς.</p></div>
+      <div class="card"><h3><i>7</i>Open Learning &amp; Executive Programmes</h3><p>Ανοιχτά σεμινάρια, workshops, masterclasses και προγράμματα με αξιοποίηση σχεδίων ΑνΑΔ.</p></div>
+      <div class="card"><h3><i>8</i>Personal Development &amp; Culture</h3><p>Mindset, accountability, communication, self-leadership, resilience, values, wellbeing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 10. ΕΚΠΑΙΔΕΥΤΙΚΟ ΜΟΝΤΕΛΟ ═══════════ -->
+<section class="slide" data-sec="10">
+  <div class="inner">
+    <div class="eyebrow">10 · Το Εκπαιδευτικό &amp; Αναπτυξιακό Μοντέλο</div>
+    <h1>Ολοκληρωμένο <em>learning journey</em> — όχι μεμονωμένες εκπαιδεύσεις</h1>
+    <p class="lede">Κάθε κατηγορία συμμετεχόντων έχει συγκεκριμένη διαδρομή ανάπτυξης, με σαφή στάδια, προσδοκώμενες ικανότητες και κριτήρια προόδου.</p>
+    <div class="journey">
+      <div class="step"><i>Στάδιο 1</i><h3>Είσοδος</h3><p>Orientation, κουλτούρα, αξίες, βασικά συστήματα και ρόλος.</p></div>
+      <div class="step"><i>Στάδιο 2</i><h3>Θεμελίωση</h3><p>Βασικές δεξιότητες, διαδικασίες, compliance και εργαλεία.</p></div>
+      <div class="step"><i>Στάδιο 3</i><h3>Παραγωγικότητα</h3><p>Εφαρμογή, coaching, KPIs, πρακτική εξάσκηση, accountability.</p></div>
+      <div class="step"><i>Στάδιο 4</i><h3>Εξειδίκευση</h3><p>Advanced skills, επιλογή κατεύθυνσης, σύνθετες περιπτώσεις.</p></div>
+      <div class="step"><i>Στάδιο 5</i><h3>Ηγεσία</h3><p>Ανάπτυξη ομάδων, επικοινωνία, αποφάσεις, στρατηγική σκέψη.</p></div>
+      <div class="step"><i>Στάδιο 6</i><h3>Αριστεία</h3><p>Mega Agent, senior specialist, business leader ή subject matter expert.</p></div>
+    </div>
+    <p class="lede" style="margin-bottom:0">Η μάθηση συνδυάζει διά ζώσης εκπαίδευση, εργαστήρια, coaching, mentoring, e-learning, projects και on-the-job εφαρμογή. Επιτυχία = <strong>αλλαγή συμπεριφοράς και βελτίωση αποτελεσμάτων</strong>, όχι απλή παρουσία.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 11. ΕΠΙΧΕΙΡΗΜΑΤΙΚΟ ΜΟΝΤΕΛΟ ═══════════ -->
+<section class="slide" data-sec="11">
+  <div class="inner">
+    <div class="eyebrow">11 · Το Επιχειρηματικό Μοντέλο</div>
+    <h1>Στρατηγικά χρήσιμη για τον Όμιλο — <em>οικονομικά βιώσιμη</em> ως εταιρεία</h1>
+    <p class="lede">Η ανεξαρτησία επιτρέπει σαφή κοστολόγηση, διαφανή τιμολόγηση και εξωτερικό πελατολόγιο. Πολλαπλές πηγές εσόδων ώστε να μην υπάρχει εξάρτηση από έναν πελάτη ή ένα σχέδιο χρηματοδότησης:</p>
+    <div class="split">
+      <div>
+        <div class="colhead">Πηγές εσόδων</div>
+        <ul class="clean cols2" style="grid-template-columns:1fr">
+          <li>Εσωτερικά προγράμματα Keller Williams &amp; Seven Property Group</li>
+          <li>Προγράμματα για άλλες εταιρείες του Seven Group</li>
+          <li>Εξειδικευμένα real estate programmes για εξωτερικούς συμμετέχοντες</li>
+          <li>Ανοιχτά σεμινάρια, workshops &amp; εταιρικά προγράμματα για τρίτους</li>
+          <li>Executive education &amp; leadership programmes</li>
+          <li>Πιστοποιήσεις, learning paths, online learning &amp; ψηφιακό υλικό</li>
+          <li>Επιλέξιμα προγράμματα με αξιοποίηση σχεδίων ΑνΑΔ</li>
+        </ul>
+      </div>
+      <div>
+        <div class="colhead">Βασικές κατηγορίες κόστους — 11.1</div>
+        <ul class="clean" style="margin-bottom:1.4rem">
+          <li>Αμοιβές εκπαιδευτών &amp; συνεργατών · διοικητική ομάδα</li>
+          <li>Σχεδιασμός προγραμμάτων &amp; υλικού · πιστοποίηση &amp; ποιοτικός έλεγχος</li>
+          <li>Χώροι, εξοπλισμός, LMS &amp; ψηφιακές πλατφόρμες · marketing</li>
+        </ul>
+        <div class="colhead">Αρχή οικονομικής αυτοτέλειας — 11.2</div>
+        <p style="font-size:.88rem;color:var(--steel)">Ξεκάθαρο budget, P&amp;L, cash-flow planning και κόστος ανά πρόγραμμα. Οι χρεώσεις προς τον Όμιλο με <strong style="color:var(--ivory)">διαφανή, συμφωνημένη μεθοδολογία</strong> — πραγματική επιχειρηματική μονάδα, όχι άτυπο εσωτερικό κόστος.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="11">
+  <div class="inner">
+    <div class="eyebrow">11.3 · Ενδεικτικό Οικονομικό Πλαίσιο — Σενάριο Εργασίας</div>
+    <h1>Η λογική του μοντέλου, με επιβεβαιωμένες παραμέτρους</h1>
+    <div class="stats">
+      <div class="stat"><b>€4.200</b><span>μέγιστο χορήγημα ανά εφαρμογή πολυεπιχειρησιακού προγράμματος: €20 × 14 ώρες × 15 συμμετέχοντες</span></div>
+      <div class="stat"><b>25–30%</b><span>στόχος συμμετοχής εξωτερικών πελατών στο μείγμα εσόδων του Έτους 2</span></div>
+      <div class="stat"><b>Έτος 2</b><span>στόχος επίτευξης θετικού λειτουργικού αποτελέσματος</span></div>
+    </div>
+    <ul class="clean">
+      <li><strong>Έτος 1:</strong> κατά κύριο λόγο εσωτερικά προγράμματα με διαφανή τιμολόγηση, μαζί με τις πρώτες επιχορηγούμενες εφαρμογές μέσω ΑνΑΔ μετά την πιστοποίηση.</li>
+      <li><strong>Δομή κόστους:</strong> κυριαρχούν οι αμοιβές εκπαιδευτών (μεταβλητό κόστος ανά πρόγραμμα), με μικρή μόνιμη ομάδα — η αναλογία μεταβλητού προς σταθερό κόστος <strong>κρατά χαμηλό το σημείο ισορροπίας</strong>.</li>
+      <li>Το ΚΕΚ εισπράττει από τους εργοδότες τη διαφορά διδάκτρων–χορηγήματος, μειώνοντας δραστικά το καθαρό κόστος συμμετοχής.</li>
+    </ul>
+    <p class="note">Δεν αποτελεί οικονομική πρόβλεψη — είναι σενάριο εργασίας. Το αναλυτικό μοντέλο (συντηρητικό / βασικό / αισιόδοξο) θα αναπτυχθεί στο Βήμα 5 των Άμεσων Επόμενων Βημάτων.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 12. ΑνΑΔ ═══════════ -->
+<section class="slide" data-sec="12">
+  <div class="inner">
+    <div class="eyebrow">12 · Η Στρατηγική Αξιοποίησης της ΑνΑΔ</div>
+    <h1>Επιταχυντής ανάπτυξης — <em>όχι</em> προϋπόθεση λειτουργίας</h1>
+    <p class="lede">Η Academy πρέπει να είναι βιώσιμη ακόμη και χωρίς επιχορήγηση. Απαιτείται συστηματική χαρτογράφηση σχεδίων, επιλέξιμων δαπανών και διαδικασιών — κάθε πρόγραμμα σχεδιάζεται εξαρχής με σωστά μαθησιακά αποτελέσματα, τεκμηρίωση και ποιοτική παρακολούθηση.</p>
+    <div class="grid g4">
+      <div class="card"><h3>Μείωση κόστους</h3><p>Χαμηλότερο καθαρό κόστος κατάρτισης όπου υπάρχει επιλεξιμότητα.</p></div>
+      <div class="card"><h3>Συχνότητα &amp; ποιότητα</h3><p>Περισσότερες και καλύτερες εκπαιδεύσεις σε σταθερό κύκλο.</p></div>
+      <div class="card"><h3>Εμπορικές ευκαιρίες</h3><p>Επιπλέον έσοδα μέσω ανοιχτών ή εταιρικών προγραμμάτων.</p></div>
+      <div class="card"><h3>Θεσμική αξιοπιστία</h3><p>Ενίσχυση της ποιότητας διαδικασιών και του κύρους της Academy.</p></div>
+    </div>
+    <div class="callout"><p>Ο Νάκης, ως έμπειρος και εγγεγραμμένος εκπαιδευτής, μπορεί να διαδραματίσει <em>καθοριστικό ρόλο</em> στον σχεδιασμό της στρατηγικής — σε συνεργασία με την Κατερίνα Παύλου, τον δικηγόρο, τον λογιστή και τη διοικητική ομάδα.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="12">
+  <div class="inner">
+    <div class="eyebrow">12.2 · Το Πλαίσιο της ΑνΑΔ με μια Ματιά <span style="letter-spacing:.05em;text-transform:none;color:var(--steel-dim)">(κατά τον χρόνο σύνταξης)</span></div>
+    <h1>Ουσιαστική δεξαμενή χρηματοδότησης — με σαφείς κανόνες</h1>
+    <div class="grid g3">
+      <div class="card"><h3>Μόνο πιστοποιημένα ΚΕΚ</h3><p>Από το 2015, μόνο πιστοποιημένα ΚΕΚ συνεργάζονται με την ΑνΑΔ. Η πιστοποίηση ΚΕΚ &amp; ΔΕΚ ισχύει για 5 χρόνια, με επαναξιολόγηση.</p></div>
+      <div class="card"><h3>Πιστοποιημένες δομές &amp; εκπαιδευτές</h3><p>Εφαρμογή σε πιστοποιημένες ΔΕΚ, με Εκπαιδευτές Διά Βίου Μάθησης Επιπέδου 5.</p></div>
+      <div class="card"><h3>€20 / ώρα / συμμετέχοντα</h3><p>Ενιαίο ωριαίο χορήγημα στα Πολυεπιχειρησιακά Προγράμματα Κατάρτισης — Συνήθη.</p></div>
+      <div class="card"><h3>Προγραμματισμός 2026</h3><p>≈ €13 εκατ. για Μονοεπιχειρησιακά (56.000+ συμμετοχές) και ≈ €12,5 εκατ. για Πολυεπιχειρησιακά — Συνήθη (28.000+ συμμετοχές).</p></div>
+      <div class="card accent"><h3>Αυτοτελώς εργαζόμενοι — 4/2026</h3><p>Αποκτούν πρόσβαση στα Σχέδια με τέλος 0,5% επί ασφαλιστέων αποδοχών. <strong style="color:var(--ivory)">Στρατηγικής σημασίας</strong>: μεγάλο μέρος των συμβούλων ακινήτων είναι αυτοτελώς εργαζόμενοι.</p></div>
+      <div class="card"><h3>Πύλη «Ερμής» &amp; Θεματολόγια</h3><p>Ψηφιακή υποβολή αιτήσεων· Θεματολόγια ανά διετία (τρέχουσα περίοδος 2025–2026) για τις επιλέξιμες προδιαγραφές.</p></div>
+    </div>
+    <p class="note">Οι ακριβείς κατηγορίες χορηγιών, ποσοστά και ανώτατα ποσά επιβεβαιώνονται από τα ισχύοντα σχέδια κατά τον χρόνο υποβολής και ενσωματώνονται στο αναλυτικό οικονομικό μοντέλο.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 13. ΓΙΑΤΙ Ο ΝΑΚΗΣ ═══════════ -->
+<section class="slide" data-sec="13">
+  <div class="inner">
+    <div class="eyebrow">13 · Γιατί ο Νάκης Θεοχαρίδης</div>
+    <h1>Δεν αναζητείται εκπαιδευτής σεμιναρίων — αναζητείται <em>Operating Partner</em></h1>
+    <p class="lede">Η επιτυχία της Academy απαιτεί έναν άνθρωπο που θα λειτουργήσει ταυτόχρονα ως εκπαιδευτικός ηγέτης, οργανωτής, λειτουργικός υπεύθυνος και επιχειρηματικός συνδημιουργός — που θα μετατρέψει το όραμα σε πραγματική εταιρεία.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Εμπειρία στην κατάρτιση</h3><p>Ουσιαστική εμπειρία στην επαγγελματική κατάρτιση και βαθιά γνώση του οικοσυστήματος της ΑνΑΔ.</p></div>
+      <div class="card"><h3>Πρακτική αντίληψη</h3><p>Ικανότητα να μετατρέπει σχεδιασμό σε λειτουργία, προγράμματα και μετρήσιμα αποτελέσματα.</p></div>
+      <div class="card"><h3>Ευθυγράμμιση κουλτούρας</h3><p>Κουλτούρα που συντονίζεται με την έμφαση του Seven Group στην ανάπτυξη ανθρώπων και στην προσωπική εξέλιξη.</p></div>
+    </div>
+    <div class="callout"><p>Η αξία της συμμετοχής του δεν είναι μόνο η πιστοποίηση και η υλοποίηση προγραμμάτων — είναι η <em>ηγεσία της δημιουργίας</em> μιας οργανωμένης, ποιοτικής και εμπορικά βιώσιμης εκπαιδευτικής εταιρείας.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 14. ΡΟΛΟΣ OPERATING PARTNER ═══════════ -->
+<section class="slide" data-sec="14">
+  <div class="inner">
+    <div class="eyebrow">14 · Ο Προτεινόμενος Ρόλος του Operating Partner</div>
+    <h1>Από τον στρατηγικό σχεδιασμό μέχρι την καθημερινή λειτουργία</h1>
+    <ul class="clean cols2">
+      <li>Συμμετοχή στον συνολικό <strong>στρατηγικό σχεδιασμό</strong> της Academy</li>
+      <li>Καθοδήγηση της <strong>πιστοποίησης ΚΕΚ</strong> και της εκπαιδευτικής δομής</li>
+      <li>Σχεδιασμός εκπαιδευτικού <strong>portfolio &amp; learning journeys</strong></li>
+      <li>Μετατροπή υφιστάμενων προγραμμάτων σε <strong>οργανωμένα εκπαιδευτικά προϊόντα</strong></li>
+      <li>Ανάπτυξη του <strong>Real Estate Professional Institute</strong></li>
+      <li>Δημιουργία ετήσιου <strong>Training Calendar</strong></li>
+      <li>Σχεδιασμός &amp; υποβολή προγραμμάτων προς αξιοποίηση μέσω <strong>ΑνΑΔ</strong></li>
+      <li>Επιλογή, αξιολόγηση &amp; ανάπτυξη <strong>δικτύου εκπαιδευτών</strong></li>
+      <li>Σύστημα <strong>quality assurance</strong> &amp; αξιολόγησης αποτελεσμάτων</li>
+      <li>Οργάνωση <strong>καθημερινής λειτουργίας</strong> &amp; διοικητικών διαδικασιών</li>
+      <li>Συμμετοχή στην <strong>εμπορική ανάπτυξη</strong> &amp; προσέλκυση εξωτερικών πελατών</li>
+      <li>Προετοιμασία αναλυτικού <strong>επιχειρηματικού σχεδιασμού</strong>: οικονομικά, οργάνωση, KPIs, στελέχωση, τεχνολογία, πλάνο ανάπτυξης</li>
+    </ul>
+    <p class="note">Ο τελικός ρόλος, το μοντέλο αμοιβής, η πιθανή μετοχική συμμετοχή και οι όροι συνεργασίας διαμορφώνονται μετά από κοινή συμφωνία στο όραμα, στις ευθύνες, στους στόχους και στη χρονική δέσμευση.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 15. ΔΙΑΚΥΒΕΡΝΗΣΗ ═══════════ -->
+<section class="slide" data-sec="15">
+  <div class="inner">
+    <div class="eyebrow">15 · Αρχές Συνεργασίας &amp; Διακυβέρνησης</div>
+    <h1>Συνδημιουργία με σαφήνεια ως προς τον έλεγχο και τη λογοδοσία</h1>
+    <div class="split">
+      <div>
+        <ul class="clean">
+          <li>Σαφής <strong>κατανομή ρόλων και εξουσιών</strong></li>
+          <li>Ο τελικός στρατηγικός έλεγχος, το brand και η <strong>πλειοψηφία του μετοχικού κεφαλαίου παραμένουν στους ιδρυτές</strong> του Seven Group</li>
+          <li>Ο Operating Partner με <strong>σαφώς καθορισμένη εκτελεστική εξουσία</strong> στην καθημερινή λειτουργία — όρια και δικαιώματα ρητά στη συμφωνία μετόχων</li>
+          <li>Συγκεκριμένοι <strong>ετήσιοι στόχοι &amp; KPIs</strong></li>
+        </ul>
+      </div>
+      <div>
+        <ul class="clean">
+          <li><strong>Διαφάνεια</strong> στα οικονομικά και στην απόδοση κάθε προγράμματος</li>
+          <li>Ποιότητα και συμμόρφωση ως <strong>μη διαπραγματεύσιμες αρχές</strong></li>
+          <li>Μετοχική συμμετοχή, εφόσον συμφωνηθεί, <strong>συνδεδεμένη με πραγματική συνεισφορά</strong> και μακροπρόθεσμη δέσμευση</li>
+          <li>Τακτική <strong>στρατηγική ανασκόπηση</strong> · προστασία πνευματικής ιδιοκτησίας, brand &amp; εκπαιδευτικού υλικού</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 16. ΕΠΟΜΕΝΑ ΒΗΜΑΤΑ ═══════════ -->
+<section class="slide" data-sec="16">
+  <div class="inner">
+    <div class="eyebrow">16 · Τα Άμεσα Επόμενα Βήματα</div>
+    <h1>Από τη σημερινή συζήτηση στην επίσημη έναρξη</h1>
+    <div class="timeline">
+      <div class="tl"><h3>Ευθυγράμμιση στο όραμα<span>Συζήτηση για τη φιλοσοφία, την αποστολή και το επίπεδο συμμετοχής</span></h3><div class="when">Ιούλ – Αύγ 2026</div></div>
+      <div class="tl"><h3>Επιβεβαίωση εταιρικής δομής<span>Ίδρυση ξεχωριστής εταιρείας &amp; σχέσεις με τις εταιρείες του Ομίλου</span></h3><div class="when">Σεπ 2026</div></div>
+      <div class="tl"><h3>Πιστοποίηση &amp; συμμόρφωση<span>Αίτηση, εκπαιδευτική δομή &amp; προϋποθέσεις — με Κατερίνα Παύλου &amp; συμβούλους</span></h3><div class="when">Αίτηση Δ΄ τρ. 2026 · ολοκλήρωση Α΄ εξάμ. 2027</div></div>
+      <div class="tl"><h3>Business &amp; Operating Framework<span>Οργανόγραμμα, διαδικασίες, training operations, οικονομικά, KPIs, marketing</span></h3><div class="when">Δ΄ τρίμηνο 2026</div></div>
+      <div class="tl"><h3>Financial &amp; ANAD Model<span>Χαρτογράφηση εσόδων, κόστους, επιχορηγήσεων, break-even &amp; σεναρίων</span></h3><div class="when">Δ΄ τρίμηνο 2026</div></div>
+      <div class="tl"><h3>Εκπαιδευτικό Portfolio<span>Πρώτα προγράμματα για KW, SPG, Institute &amp; εξωτερική αγορά</span></h3><div class="when">Α΄ τρίμηνο 2027</div></div>
+      <div class="tl"><h3>Training Calendar<span>Πλάνο 12 μηνών με ημερομηνίες, ομάδες-στόχο &amp; υπευθύνους (2027–2028)</span></h3><div class="when">Α΄ τρίμηνο 2027</div></div>
+      <div class="tl"><h3>Branding &amp; Launch<span>Όνομα, εταιρική ταυτότητα, υλικό &amp; στρατηγική επίσημης έναρξης</span></h3><div class="when">Έναρξη Β΄ τρ. 2027</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 17. ΣΤΟΧΟΙ ΔΙΕΤΙΑΣ ═══════════ -->
+<section class="slide" data-sec="17">
+  <div class="inner">
+    <div class="eyebrow">17 · Στόχοι Πρώτης Διετίας</div>
+    <h1>Θεμελίωση — έπειτα κλιμάκωση</h1>
+    <div class="split">
+      <div>
+        <div class="colhead">Έτος 1 · Θεμελίωση — Σεπ 2026 – Αύγ 2027</div>
+        <ul class="clean">
+          <li>Ολοκλήρωση <strong>ίδρυσης &amp; πιστοποίησης</strong> · βασική διοικητική ομάδα</li>
+          <li>Οργανωμένο <strong>onboarding</strong> νέων agents</li>
+          <li>Έναρξη <strong>Ignite &amp; Breakthrough 120</strong> σε σταθερό κύκλο</li>
+          <li>Πρώτα προγράμματα για <strong>Seven Property Group</strong></li>
+          <li>Πιλοτικά <strong>εξειδικευμένα προγράμματα real estate</strong></li>
+          <li>Υποβολή &amp; υλοποίηση <strong>επιλέξιμων προγραμμάτων ΑνΑΔ</strong></li>
+          <li>Βασικό εκπαιδευτικό υλικό &amp; <strong>quality system</strong></li>
+        </ul>
+      </div>
+      <div>
+        <div class="colhead">Έτος 2 · Κλιμάκωση — Σεπ 2027 – Αύγ 2028</div>
+        <ul class="clean">
+          <li>Υποστήριξη οργανισμού <strong>200+ ανθρώπων</strong></li>
+          <li>Διεύρυνση <strong>leadership &amp; management programmes</strong></li>
+          <li>Ανάπτυξη <strong>εξωτερικών εταιρικών πελατών</strong></li>
+          <li>Ανοιχτά σεμινάρια &amp; real estate programmes με <strong>σταθερή εμπορική παρουσία</strong></li>
+          <li>Προγράμματα <strong>culture transfer</strong> για διεθνείς συνεργασίες</li>
+          <li><strong>Οικονομική βιωσιμότητα</strong> &amp; θετικό λειτουργικό αποτέλεσμα</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 18. ΠΑΡΑΓΟΝΤΕΣ ΕΠΙΤΥΧΙΑΣ ═══════════ -->
+<section class="slide" data-sec="18">
+  <div class="inner">
+    <div class="eyebrow">18 · Κρίσιμοι Παράγοντες Επιτυχίας</div>
+    <h1>Τι θα κρίνει το εγχείρημα</h1>
+    <div class="grid g4">
+      <div class="card"><h3>Ισχυρή λειτουργική ηγεσία</h3><p>Καθημερινή ιδιοκτησία — όχι περιστασιακή επίβλεψη.</p></div>
+      <div class="card"><h3>Πειθαρχία στην ποιότητα</h3><p>Σαφείς στόχοι, κατάλληλοι εκπαιδευτές, αξιολόγηση, αποδεδειγμένη εφαρμογή.</p></div>
+      <div class="card"><h3>Σύνδεση με αποτελέσματα</h3><p>Παραγωγικότητα, ποιότητα, διατήρηση ανθρώπων, προσέλκυση, ηγεσία.</p></div>
+      <div class="card"><h3>Οικονομική διαφάνεια</h3><p>Πλήρης εικόνα κόστους, εσόδων, επιχορηγήσεων &amp; απόδοσης ανά πρόγραμμα.</p></div>
+      <div class="card"><h3>Συνεχής προσαρμογή</h3><p>Portfolio που εξελίσσεται με τις ανάγκες Ομίλου, αγοράς &amp; τεχνολογίας.</p></div>
+      <div class="card"><h3>Ισχυρό brand</h3><p>Ανεξάρτητη αξιοπιστία, χωρίς απώλεια της σύνδεσης με το Seven Group.</p></div>
+      <div class="card"><h3>Εξειδίκευση real estate</h3><p>Συνώνυμη με ποιοτική, πρακτική και σύγχρονη κατάρτιση στον κλάδο.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 19. ΚΙΝΔΥΝΟΙ ═══════════ -->
+<section class="slide" data-sec="19">
+  <div class="inner">
+    <div class="eyebrow">19 · Κίνδυνοι &amp; Τρόποι Αντιμετώπισης</div>
+    <h1>Ρεαλιστική αναγνώριση — μέρος της επαγγελματικής προσέγγισης</h1>
+    <div class="pairs">
+      <div class="pair"><div class="k">Καθυστέρηση πιστοποίησης ΚΕΚ / ΔΕΚ</div><div class="v">Έγκαιρη υποβολή μέσω «Ερμή», καθοδήγηση από έμπειρο Operating Partner, παράλληλη έναρξη εσωτερικών προγραμμάτων χωρίς επιχορήγηση.</div></div>
+      <div class="pair"><div class="k">Υπερεξάρτηση από έναν πελάτη</div><div class="v">Στόχοι εξωτερικών εσόδων από το πρώτο έτος και KPI μείγματος εσόδων — αυτόνομο πελατολόγιο από νωρίς.</div></div>
+      <div class="pair"><div class="k">Εξάρτηση από επιχορηγήσεις</div><div class="v">Σχεδιασμός βιωσιμότητας χωρίς επιχορήγηση· η ΑνΑΔ ως επιταχυντής, όχι ως προϋπόθεση λειτουργίας.</div></div>
+      <div class="pair"><div class="k">Διαθεσιμότητα εκπαιδευτών</div><div class="v">Δίκτυο συνεργαζόμενων εκπαιδευτών &amp; υποστήριξη στελεχών για πιστοποίηση ΕΔΒΜ Επιπέδου 5.</div></div>
+      <div class="pair"><div class="k">Ρυθμιστικές αλλαγές</div><div class="v">Συστηματική παρακολούθηση Συμβουλίου Εγγραφής &amp; ΑνΑΔ, με ευέλικτο portfolio που προσαρμόζεται έγκαιρα.</div></div>
+      <div class="pair"><div class="k">Κίνδυνος προσώπων-κλειδιών</div><div class="v">Τεκμηριωμένα συστήματα, προστασία πνευματικής ιδιοκτησίας &amp; σχεδιασμός διαδοχής — η γνώση ανήκει στον οργανισμό.</div></div>
+      <div class="pair"><div class="k">Ένταση ανταγωνισμού</div><div class="v">Διαφοροποίηση μέσω ολοκληρωμένων learning journeys, μετρήσιμων αποτελεσμάτων &amp; πρόσβασης στο KW University.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 20. ΣΥΜΠΕΡΑΣΜΑ ═══════════ -->
+<section class="slide" data-sec="20">
+  <div class="inner">
+    <div class="eyebrow">20 · Συμπέρασμα</div>
+    <h1>Κάτι πολύ μεγαλύτερο από ένα πιστοποιημένο ΚΕΚ</h1>
+    <ul class="clean">
+      <li>Ο οργανισμός που θα <strong>αναπτύσσει τους ανθρώπους του Seven Group</strong>, θα υποστηρίζει τη συνεχή ανάπτυξη των εταιρειών του και θα μεταφέρει την κουλτούρα του σε νέες αγορές — δημιουργώντας αυτόνομη επιχειρηματική αξία.</li>
+      <li>Keller Williams, Seven Property Group, 20+ χρόνια εμπειρίας και το Keller Williams University προσφέρουν από την πρώτη ημέρα <strong>μοναδική βάση γνώσης, συμμετεχόντων και πραγματικών αναγκών</strong>.</li>
+      <li>Η εξειδίκευση στο real estate τοποθετεί την Academy ως <strong>σημείο αναφοράς</strong> για νέους και έμπειρους επαγγελματίες, βοηθούς μεσίτες, managers και επιχειρήσεις του κλάδου.</li>
+      <li>Η διεθνής προοπτική προσφέρει βάθος και μακροπρόθεσμη σημασία — και η ΑνΑΔ λειτουργεί ως <strong>σημαντικός μηχανισμός υποστήριξης</strong>, με σωστή δομή και επαγγελματισμό.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="20">
+  <div class="inner statement">
+    <div class="eyebrow">Πρόσκληση Συνεργασίας</div>
+    <blockquote>Νάκη, η πρόταση δεν είναι να αναλάβεις την παράδοση ορισμένων σεμιναρίων. Είναι να εξετάσουμε αν μπορούμε να δημιουργήσουμε μαζί <em>έναν οργανισμό από το μηδέν</em> — με ουσία, ποιότητα, οικονομική βιωσιμότητα και μακροχρόνιο αποτύπωμα.</blockquote>
+    <div class="rule"></div>
+    <p class="after">Το επόμενο βήμα: να διαπιστώσουμε αν μοιραζόμαστε το ίδιο όραμα — και αν υπάρχει η θέληση, ο χρόνος και η δέσμευση για να μετατρέψουμε την πρόταση σε ολοκληρωμένο επιχειρηματικό και λειτουργικό σχέδιο.</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="20">
+  <div class="inner statement">
+    <blockquote>«Δεν δημιουργούμε απλώς ένα εκπαιδευτικό κέντρο.<br>Δημιουργούμε τον οργανισμό που θα αναπτύσσει <em>τους ανθρώπους και το μέλλον</em> του Seven Group.»</blockquote>
+    <div class="rule"></div>
+    <p class="after" style="font-family:var(--serif);letter-spacing:.08em">SEVEN EXECUTIVE ACADEMY</p>
+  </div>
+</section>
+
+</div>
+
+<div id="nav" aria-label="Πλοήγηση παρουσίασης">
+  <button id="prev" aria-label="Προηγούμενη διαφάνεια">←</button>
+  <button id="next" aria-label="Επόμενη διαφάνεια">→</button>
+</div>
+<div id="chrome">
+  <div class="brand"><b>Seven Executive Academy</b> · Εμπιστευτικό</div>
+  <div id="counter">01 / 30</div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar'),counter=document.getElementById('counter');
+  var i=0,N=slides.length;
+  function pad(n){return (n<10?'0':'')+n}
+  function go(n){
+    n=Math.max(0,Math.min(N-1,n));
+    if(n===i&&slides[n].classList.contains('active'))return;
+    slides[i].classList.remove('active');
+    i=n;
+    var s=slides[i];
+    s.classList.add('active');
+    var inner=s.querySelector('.inner');if(inner)inner.scrollTop=0;
+    bar.style.width=((i+1)/N*100)+'%';
+    counter.textContent=pad(i+1)+' / '+pad(N);
+  }
+  document.getElementById('next').addEventListener('click',function(){go(i+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(i-1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(N-1)}
+  });
+  [].forEach.call(document.querySelectorAll('.toc a'),function(a){
+    a.setAttribute('tabindex','0');
+    function jump(){
+      var sec=a.getAttribute('data-goto');
+      for(var k=0;k<N;k++){if(slides[k].getAttribute('data-sec')===sec){go(k);return}}
+    }
+    a.addEventListener('click',jump);
+    a.addEventListener('keydown',function(e){if(e.key==='Enter')jump()});
+  });
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx===null)return;
+    var dx=e.changedTouches[0].clientX-tx;tx=null;
+    if(Math.abs(dx)>60)go(dx<0?i+1:i-1);
+  },{passive:true});
+  bar.style.width=(1/N*100)+'%';
+  counter.textContent='01 / '+pad(N);
+})();
+</script>
+</body>
+</html>
